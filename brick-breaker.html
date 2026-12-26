@@ -1,0 +1,237 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Brick Breaker Online: Free Brick Breaking Arcade Game | Crystalmax Games</title>
+<meta name="description" content="Play Brick Breaker free online, a brick breaking arcade game. No download.">
+<link rel="canonical" href="https://priyanshichoudhary15.github.io/Crystalmax/brick-breaker.html">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>💎</text></svg>">
+<style>
+:root{color-scheme:dark;--bg:#0b1026;--card:#171d45;--ink:#f2efff;--hot:#a66bff;--cool:#4fe3ff}
+body{margin:0;font-family:system-ui,sans-serif;background:var(--bg);color:var(--ink)}
+main{max-width:720px;margin:auto;padding:16px}
+h1{font-size:4rem;margin:12px 0 0;letter-spacing:-3px;color:var(--cool)}
+button{font:inherit;font-weight:700;color:var(--ink);background:var(--card);border:1px solid #4a428c;border-radius:10px;padding:10px 14px;cursor:pointer;touch-action:manipulation}
+button[aria-pressed=true]{background:var(--hot);color:#0b1026}
+nav{display:flex;flex-wrap:wrap;gap:8px}
+#list{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px;margin:16px 0}
+#list button{text-align:left;min-height:96px;border-left:5px solid var(--hot)}
+small{display:block;color:var(--cool)}
+#stage{text-align:center;background:var(--card);border-radius:16px;padding:16px}
+#stage:empty{display:none}
+.grid{display:grid;gap:6px;max-width:320px;margin:12px auto}
+.grid div,.grid button{aspect-ratio:1;display:grid;place-items:center;background:var(--bg);border-radius:6px;padding:0;font-size:1.4rem}
+.pad{display:grid;grid-template-columns:repeat(3,64px);gap:6px;justify-content:center}
+.pad button:first-child{grid-column:2}
+.pad button:nth-child(2){grid-column:1}
+header{display:flex;gap:10px;align-items:center;padding:10px 16px;position:sticky;top:0;background:var(--bg);z-index:2}
+header h1{white-space:nowrap;font-size:1.4rem;margin:0;letter-spacing:-1px}
+input{flex:1;min-width:0;font:inherit;padding:10px;border-radius:10px;border:1px solid #4a428c;background:var(--card);color:var(--ink)}
+.wrap{display:flex;align-items:flex-start}
+nav{flex-direction:column;flex-wrap:nowrap;padding:0 0 16px 16px;width:150px}
+main{flex:1;min-width:0;max-width:960px}
+#menu{display:none}
+#list button{padding:0;overflow:hidden;text-align:center;border:1px solid #4a428c}
+#list b{display:block;font-size:3.5rem;padding:18px;background:linear-gradient(135deg,var(--hot),#3b3fc4)}
+#list small{padding:0 0 8px}
+#daily{width:100%;padding:24px;background:linear-gradient(110deg,#3b3fc4,var(--hot));font-size:1.3rem}
+@media(max-width:640px){#menu{display:block}nav{display:none;position:fixed;top:64px;bottom:0;left:0;overflow:auto;background:var(--bg);padding:12px;z-index:2}nav.open{display:flex}}
+body{padding-bottom:env(safe-area-inset-bottom)}header{padding-top:calc(10px + env(safe-area-inset-top))}
+.info{margin-top:32px;line-height:1.6;text-align:left}.info h2{color:var(--cool);margin-top:28px}.info h3{margin-bottom:4px}.info p{margin-top:0}.info a,.info summary{color:var(--cool);cursor:pointer}
+header h1 small{font-size:.75rem;letter-spacing:0;text-align:right;margin-top:-4px}
+.game #daily,.game #list,.game nav,.game #menu,.game #q{display:none}
+header h1 a{color:inherit;text-decoration:none}
+</style>
+</head>
+<body class="game">
+<header><button id="menu" aria-label="Menu">☰</button><h1><a href="./">💎 Crystalmax <small>Games</small></a></h1><input id="q" type="search" placeholder="Search games" aria-label="Search games"></header>
+<div class="wrap"><nav></nav>
+<main>
+<button id="daily"></button>
+<div id="list"></div>
+<section id="stage" aria-live="polite"></section>
+<section class="info">
+<h2>How to play Brick Breaker</h2>
+<p>Keep the ball in play and break all 30 bricks. Drag to move the paddle. Where the ball hits the paddle changes its angle, which helps you aim at the last bricks.</p>
+<p>Brick Breaker is a free online brick breaking arcade game on Crystalmax Games. Clearing all the bricks takes patience and good timing. It runs in your browser, so there is nothing to download.</p>
+<h2>More games</h2>
+<p><a href="number-slide.html">Number Slide</a> · <a href="neon-racer.html">Neon Racer</a> · <a href="forest-gem.html">Forest Gem</a> · <a href="coin-duel.html">Coin Duel</a> · <a href="quick-maths.html">Quick Maths</a> · <a href="tic-tac-toe.html">Tic-Tac-Toe</a> · <a href="hill-climb.html">Hill Climb</a> · <a href="merge-2048.html">Merge 2048</a> · <a href="balloon-pop.html">Balloon Pop</a> · <a href="sky-hopper.html">Sky Hopper</a></p>
+<p><a href="./">All games, About and Privacy Policy</a></p>
+</section>
+</main></div>
+<script>
+const $=s=>document.querySelector(s),stage=$('#stage');
+let timer,onDir;
+const make=(tag,text='',parent=stage)=>{const e=document.createElement(tag);e.textContent=text;parent.append(e);return e};
+const btn=(text,fn,parent)=>{const b=make('button',text,parent);b.onclick=fn;return b};
+const grid=(cols,count,tag='div')=>{const g=make('div');g.className='grid';g.style.gridTemplateColumns=`repeat(${cols},1fr)`;return [...Array(count)].map(()=>make(tag,'',g))};
+const rand=n=>Math.random()*n|0;
+const pad=()=>{const p=make('div');p.className='pad';[['▲',0,-1],['◀',-1,0],['▼',0,1],['▶',1,0]].forEach(([t,x,y])=>btn(t,()=>onDir(x,y),p))};
+
+function puzzle(msg){
+ const c=grid(3,9,'button');let a=[1,2,3,4,5,6,7,8,0],moves=0;
+ const near=(i,j)=>Math.abs(i%3-j%3)+Math.abs((i/3|0)-(j/3|0))===1;
+ const swap=i=>{const z=a.indexOf(0);if(!near(i,z))return false;[a[i],a[z]]=[a[z],a[i]];return true};
+ for(let k=0;k<200;)if(swap(rand(9)))k++;
+ let won=false;
+ const draw=()=>c.forEach((b,i)=>b.textContent=a[i]||'');
+ c.forEach((b,i)=>b.onclick=()=>{if(won||!swap(i))return;moves++;draw();won=a.join('')==='123456780';msg.textContent=won?`Solved in ${moves} moves!`:`Moves: ${moves}`});
+ msg.textContent='Put 1 to 8 in order.';draw();
+}
+function canvas(){const c=make('canvas');c.width=300;c.height=420;c.style.cssText='width:100%;max-width:320px;background:#070a1c;border-radius:12px;touch-action:none;display:block;margin:auto';return[c,c.getContext('2d')]}
+const best=(k,v)=>{try{const b=Math.max(v,+localStorage[k]||0);localStorage[k]=b;return b}catch{return v}};
+const glow=(g,col,x,y,w,h)=>{g.shadowBlur=14;g.shadowColor=g.fillStyle=col;g.beginPath();g.roundRect(x,y,w,h,6);g.fill();g.shadowBlur=0};
+function racing(msg){
+ const [c,g]=canvas();let x=130,tx=130,cars=[],t=0,score=0;
+ const steer=e=>{const r=c.getBoundingClientRect();tx=Math.max(10,Math.min(250,(e.clientX-r.left)*300/r.width-20))};
+ c.onpointerdown=c.onpointermove=steer;onDir=d=>tx=Math.max(10,Math.min(250,tx+d*60));
+ const car=(X,y,col)=>{glow(g,col,X,y,40,70);g.fillStyle='#070a1c';g.fillRect(X+7,y+14,26,14);g.fillRect(X+7,y+48,26,9)};
+ timer=setInterval(()=>{t++;const sp=4+score/8;x+=(tx-x)*.25;
+  if(t%Math.max(26,55-score)===0)cars.push({x:20+rand(4)*73,y:-80});
+  g.clearRect(0,0,300,420);g.fillStyle='#3b3fc4';for(let i=1;i<4;i++)for(let y=(t*sp)%60-60;y<420;y+=60)g.fillRect(i*75-2,y,4,30);
+  cars.forEach(o=>{o.y+=sp;car(o.x,o.y,'#a66bff')});car(x,330,'#4fe3ff');
+  score+=cars.filter(o=>o.y>420).length;cars=cars.filter(o=>o.y<=420);
+  msg.textContent=`Score: ${score}. Drag to steer.`;
+  if(cars.some(o=>Math.abs(o.x-x)<36&&Math.abs(o.y-330)<66)){clearInterval(timer);msg.textContent=`Crash! Score: ${score}. Best: ${best('race',score)}`}},16);
+}
+function adventure(msg){
+ const c=grid(7,49),walls=[8,9,11,12,15,22,23,24,26,29,33,36,38,40,45];let p=0;
+ const draw=()=>c.forEach((d,i)=>d.textContent=i===p?'🧭':i===48?'💎':walls.includes(i)?'🌲':'');
+ onDir=(x,y)=>{const nx=p%7+x,ny=(p/7|0)+y,n=ny*7+nx;if(p===48||nx<0||nx>6||ny<0||ny>6||walls.includes(n))return;p=n;draw();if(p===48)msg.textContent='Treasure found!'};
+ msg.textContent='Cross the forest to the gem.';draw();pad();
+}
+function arcade(msg){
+ const [c,g]=canvas();let p=115,x=150,y=300,dx=3,dy=-4,score=0;
+ const cols=['#ff5d8f','#ffb84f','#7dff8a','#4fe3ff','#a66bff'];
+ let bricks=[];for(let r=0;r<5;r++)for(let i=0;i<6;i++)bricks.push({x:6+i*49,y:40+r*22,c:cols[r]});
+ c.onpointerdown=c.onpointermove=e=>{const b=c.getBoundingClientRect();p=Math.max(0,Math.min(230,(e.clientX-b.left)*300/b.width-35))};
+ onDir=d=>p=Math.max(0,Math.min(230,p+d*40));
+ timer=setInterval(()=>{x+=dx;y+=dy;
+  if(x<6||x>294)dx=-dx;if(y<6)dy=-dy;
+  if(dy>0&&y>382&&y<396&&x>p-6&&x<p+76){dy=-dy;dx=(x-p-35)/8}
+  const hit=bricks.find(b=>x>b.x&&x<b.x+43&&y>b.y&&y<b.y+16);
+  if(hit){bricks.splice(bricks.indexOf(hit),1);dy=-dy;score+=10}
+  g.clearRect(0,0,300,420);bricks.forEach(b=>glow(g,b.c,b.x,b.y,43,16));glow(g,'#4fe3ff',p,388,70,10);glow(g,'#fff',x-6,y-6,12,12);
+  msg.textContent=`Score: ${score}. Drag to move.`;
+  if(y>420||!bricks.length){clearInterval(timer);msg.textContent=`${bricks.length?'Game over':'You win'}! Score: ${score}. Best: ${best('brick',score)}`}},16);
+}
+function strategy(msg){
+ let n=15;const pile=make('p');
+ const draw=()=>pile.textContent='🪙'.repeat(n);
+ [1,2,3].forEach(k=>btn(`Take ${k}`,()=>{if(k>n)return;n-=k;
+  if(!n){msg.textContent='You win!';draw();return}
+  const t=Math.min(n,n%4||1+rand(3));n-=t;msg.textContent=n?`Computer took ${t}. Your turn.`:'Computer took the last coin and wins.';draw()}));
+ msg.textContent='Take 1 to 3 coins. Whoever takes the last one wins.';draw();
+}
+function brain(msg){
+ let score=0,left=30,ans;const q=make('h2'),opts=make('div');
+ const ask=()=>{const a=2+rand(11),b=2+rand(11);ans=a*b;q.textContent=`${a} × ${b}`;opts.textContent='';
+  [ans,ans+a,ans-b].sort(()=>Math.random()-.5).forEach(v=>btn(v,()=>{if(!left)return;if(v===ans)score++;ask()},opts))};
+ timer=setInterval(()=>{msg.textContent=`Time: ${--left}s, score: ${score}`;if(!left){clearInterval(timer);msg.textContent=`Time up! Score: ${score}`}},1000);
+ msg.textContent='30 seconds. Go!';ask();
+}
+function multiplayer(msg){
+ const c=grid(3,9,'button');let t='X',over=false;
+ c.forEach(b=>b.onclick=()=>{if(over||b.textContent)return;b.textContent=t;
+  const win=['012','345','678','036','147','258','048','246'].some(l=>[...l].every(i=>c[i].textContent===t));
+  over=win||c.every(x=>x.textContent);
+  if(!over)t=t==='X'?'O':'X';
+  msg.textContent=win?`${t} wins!`:over?'Draw!':`${t}'s turn`});
+ msg.textContent="Two players, one phone. X starts.";
+}
+
+function loop(c,g,step){let n=0;timer=setInterval(()=>step(++n),16)}
+const end=(msg,t,k,v)=>{clearInterval(timer);msg.textContent=`${t} Score: ${v}. Best: ${best(k,v)}`};
+const txt=(g,t,x,y,s=16,col='#fff')=>{g.font=`bold ${s}px system-ui`;g.fillStyle=col;g.fillText(t,x,y)};
+const flip=(g,e,x,y,s)=>{g.save();g.translate(x,y);g.scale(-1,1);g.textAlign='center';txt(g,e,0,0,s);g.restore()};
+function hill(msg){
+ const [c,g]=canvas();let x=0,v=0,y=0,vy=0,a=0,air=false,fuel=100,coins=0,key=0,hold=0,next=300;
+ const H=p=>300+(Math.sin(p*.011)*45+Math.sin(p*.027)*24)*Math.min(1,p/600);
+ const slope=p=>Math.atan((H(p+6)-H(p-6))/12);y=H(0);
+ c.onpointerdown=e=>{const r=c.getBoundingClientRect();key=e.clientX-r.left>r.width/2?1:-1;hold=1e9};
+ c.onpointerup=c.onpointercancel=c.onpointerleave=()=>hold=0;onDir=d=>{key=d;hold=15};
+ loop(c,g,()=>{const k=hold-->0?key:0,gas=fuel>0?k:0;fuel-=gas?.09:.02;
+  const sl=slope(x);v+=gas*.09+(air?0:Math.sin(sl)*.11);v*=.987;v=Math.max(-2,Math.min(7,v));x=Math.max(0,x+v);
+  vy+=.25;y+=vy;const gy=H(x);
+  if(y>=gy){const land=slope(x);if(air&&Math.abs(a-land)>1.4)return end(msg,'You flipped!','hill',(x/10|0)+coins*10);
+   vy=Math.max(-7,gy-y+(gy-H(x-v)));y=gy;a=land;air=false}else if(gy-y>5){air=true;a-=gas*.022}
+  if(x>next){next+=260;fuel=Math.min(100,fuel+14);coins++}
+  const sky=g.createLinearGradient(0,0,0,420);sky.addColorStop(0,'#1b2a6b');sky.addColorStop(1,'#ff9a6b');g.fillStyle=sky;g.fillRect(0,0,300,420);
+  g.fillStyle='#2f8f4e';g.beginPath();g.moveTo(0,420);for(let i=0;i<=300;i+=5)g.lineTo(i,H(x+i-90));g.lineTo(300,420);g.fill();
+  txt(g,'⛽',next-x+90-9,H(next)-12,20);
+  g.save();g.translate(90,y-14);g.rotate(a);g.fillStyle='#ff4f6d';g.fillRect(-22,-10,44,14);g.fillStyle='#4fe3ff';g.fillRect(-8,-22,20,12);
+  g.fillStyle='#111';[-15,15].forEach(w=>{g.beginPath();g.arc(w,6,9,0,7);g.fill()});g.restore();
+  g.fillStyle='#000a';g.fillRect(10,10,104,12);g.fillStyle=fuel>25?'#7dff8a':'#ff5d5d';g.fillRect(12,12,Math.max(0,fuel),8);
+  txt(g,'◀ BRAKE',20,400);txt(g,'GAS ▶',215,400);
+  msg.textContent=`Distance: ${x/10|0} m. Hold right for gas, left to brake.`;
+  if(fuel<=0&&Math.abs(v)<.2)end(msg,'Out of fuel!','hill',(x/10|0)+coins*10)});
+}
+const at=(c,e)=>{const r=c.getBoundingClientRect();return[(e.clientX-r.left)*300/r.width,(e.clientY-r.top)*420/r.height]};
+function merge(msg){
+ const [c,g]=canvas();let a=Array(16).fill(0),score=0,from;
+ const add=()=>{const f=a.map((v,i)=>v?-1:i).filter(i=>i>=0);if(f.length)a[f[rand(f.length)]]=Math.random()<.9?2:4};
+ const idx=(r,k,x,y)=>x?r*4+(x<0?k:3-k):(y<0?k:3-k)*4+r;
+ const slide=(b,x,y)=>{const n=b.slice();let pts=0;for(let r=0;r<4;r++){const v=[0,1,2,3].map(k=>b[idx(r,k,x,y)]).filter(Boolean),o=[];
+  for(let k=0;k<v.length;k++){if(v[k]===v[k+1]){o.push(v[k]*2);pts+=v[k]*2;k++}else o.push(v[k])}
+  for(let k=0;k<4;k++)n[idx(r,k,x,y)]=o[k]||0}return[n,pts]};
+ const draw=()=>{g.clearRect(0,0,300,420);g.textAlign='center';a.forEach((v,i)=>{const X=8+i%4*72,Y=60+(i/4|0)*72;
+  g.fillStyle=v?`hsl(${(Math.log2(v)*35+180)%360} 70% 45%)`:'#1c2455';g.fillRect(X,Y,68,68);if(v)txt(g,v,X+34,Y+43,v>512?20:26)});txt(g,'Score '+score,150,35,22)};
+ onDir=(x,y)=>{const[n,p]=slide(a,x,y);if(n.join()===a.join())return;a=n;score+=p;add();draw();
+  if([[1,0],[-1,0],[0,1],[0,-1]].every(d=>slide(a,...d)[0].join()===a.join()))msg.textContent=`No moves left. Score: ${score}. Best: ${best('merge',score)}`;
+  else if(a.includes(2048))msg.textContent='You made 2048!'};
+ c.onpointerdown=e=>from=at(c,e);
+ c.onpointerup=e=>{if(!from)return;const t=at(c,e),dx=t[0]-from[0],dy=t[1]-from[1];if(Math.max(Math.abs(dx),Math.abs(dy))>20)Math.abs(dx)>Math.abs(dy)?onDir(Math.sign(dx),0):onDir(0,Math.sign(dy))};
+ msg.textContent='Swipe to join equal numbers.';add();add();draw();
+}
+function balloon(msg){
+ const [c,g]=canvas();let list=[],score=0,n=0;
+ c.onpointerdown=e=>{const[x,y]=at(c,e);const i=list.findIndex(b=>Math.hypot(b.x-x,b.y-y)<30);if(i<0)return;score=Math.max(0,score+(list[i].bomb?-5:1));list.splice(i,1)};
+ timer=setInterval(()=>{n++;if(n%24===0)list.push({x:30+rand(240),y:450,v:1.5+Math.random()*1.5+n/1500,bomb:rand(6)===0,h:rand(360)});
+  g.clearRect(0,0,300,420);list.forEach(b=>{b.y-=b.v;g.fillStyle=b.bomb?'#333':`hsl(${b.h} 85% 62%)`;g.beginPath();g.ellipse(b.x,b.y,22,27,0,0,7);g.fill();g.textAlign='center';if(b.bomb)txt(g,'💣',b.x,b.y+8,22)});
+  list=list.filter(b=>b.y>-30);const left=45-(n*.016|0);g.textAlign='left';txt(g,`Score ${score}   Time ${left}`,10,26);
+  if(left<=0){clearInterval(timer);msg.textContent=`Time up! Score: ${score}. Best: ${best('balloon',score)}`}},16);
+ msg.textContent='Pop balloons. Do not tap bombs.';
+}
+function hopper(msg){
+ const [c,g]=canvas();let y=200,v=0,pipes=[],n=0,score=0,go=false;
+ const flap=()=>{go=true;v=-5.2};c.onpointerdown=flap;onDir=(a,b)=>{if(b<0)flap()};
+ timer=setInterval(()=>{if(go){n++;v+=.27;y+=v;if(n%95===1)pipes.push({x:300,h:50+rand(190),done:false})}
+  g.fillStyle='#153a6b';g.fillRect(0,0,300,420);
+  pipes.forEach(p=>{p.x-=2.2;g.fillStyle='#4ade80';g.fillRect(p.x,0,46,p.h);g.fillRect(p.x,p.h+130,46,420);if(!p.done&&p.x<30){p.done=true;score++}});
+  pipes=pipes.filter(p=>p.x>-50);g.fillStyle='#ffd23f';g.beginPath();g.arc(70,y,13,0,7);g.fill();g.fillStyle='#111';g.fillRect(74,y-6,4,4);
+  g.textAlign='center';txt(g,score,150,50,34);
+  if(y>407||y<0||pipes.some(p=>p.x<83&&p.x+46>57&&(y-12<p.h||y+12>p.h+130))){clearInterval(timer);msg.textContent=`Game over! Score: ${score}. Best: ${best('hop',score)}`}},16);
+ msg.textContent='Tap to fly through the gaps.';
+}
+const games=[['Puzzle','Number Slide',puzzle],['Racing','Neon Racer',racing],['Adventure','Forest Gem',adventure],['Arcade','Brick Breaker',arcade],['Strategy','Coin Duel',strategy],['Brain Games','Quick Maths',brain],['Multiplayer','Tic-Tac-Toe',multiplayer],['Racing','Hill Climb',hill],['Puzzle','Merge 2048',merge],['Arcade','Balloon Pop',balloon],['Arcade','Sky Hopper',hopper]];
+const icons=['🧩','🏎️','🧭','🧱','🪙','🧠','❌','⛰️','🔢','🎈','🐤'];
+let current='All';
+function play(g){
+ const [,name,run]=g;clearInterval(timer);onDir=()=>{};stage.textContent='';
+ make('h2',name);const msg=make('p');run(msg);
+ btn('Play again',()=>play(g));
+ btn('Share on WhatsApp',()=>open('https://wa.me/?text='+encodeURIComponent(`Play ${name} on Crystalmax! ${msg.textContent} ${location.href}`)));
+ if(!document.body.classList.contains('game'))btn('Close',()=>{clearInterval(timer);stage.textContent=''});
+ stage.scrollIntoView({block:'center'});
+}
+function show(cat=current){
+ current=cat;$('#list').textContent='';$('nav').classList.remove('open');
+ [...$('nav').children].forEach(b=>b.setAttribute('aria-pressed',b.textContent===cat));
+ const q=$('#q').value.toLowerCase();
+ games.forEach((g,i)=>{if((cat!=='All'&&g[0]!==cat)||!(g[0]+g[1]).toLowerCase().includes(q))return;
+  const card=btn('',()=>play(g),$('#list'));make('b',icons[i],card);make('span',g[1],card);make('small',g[0],card)});
+ if(!$('#list').children.length)make('p','No games found. Try another name.',$('#list'));
+}
+['All',...new Set(games.map(g=>g[0]))].forEach(c=>btn(c,()=>show(c),$('nav')));
+const today=games[Math.floor(Date.now()/864e5)%games.length];
+$('#daily').textContent=`Game of the day: ${today[1]}. Play now`;
+$('#daily').onclick=()=>play(today);
+$('#menu').onclick=()=>$('nav').classList.toggle('open');
+$('#q').oninput=()=>show();
+addEventListener('keydown',e=>{const d={ArrowUp:[0,-1],ArrowDown:[0,1],ArrowLeft:[-1,0],ArrowRight:[1,0]}[e.key];if(d&&stage.textContent){e.preventDefault();onDir?.(...d)}});
+show();
+play(games[3]);scrollTo(0,0);
+</script>
+</body>
+</html>
