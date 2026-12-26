@@ -4,8 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Crystalmax: free online games</title>
-<meta name="claude:search" content="Crystalmax is a dark-themed browser game collection. Players pick from puzzle, racing, adventure, arcade, strategy, brain and two-player games and play them on the page.">
 <meta name="description" content="Play free puzzle, racing, arcade and brain games on Crystalmax. No download.">
+<link rel="canonical" href="https://priyanshichoudhary15.github.io/Crystalmax/">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>💎</text></svg>">
 <style>
 :root{color-scheme:dark;--bg:#0b1026;--card:#171d45;--ink:#f2efff;--hot:#a66bff;--cool:#4fe3ff}
 body{margin:0;font-family:system-ui,sans-serif;background:var(--bg);color:var(--ink)}
@@ -37,6 +38,7 @@ main{flex:1;min-width:0;max-width:960px}
 #daily{width:100%;padding:24px;background:linear-gradient(110deg,#3b3fc4,var(--hot));font-size:1.3rem}
 @media(max-width:640px){#menu{display:block}nav{display:none;position:fixed;top:64px;bottom:0;left:0;overflow:auto;background:var(--bg);padding:12px;z-index:2}nav.open{display:flex}}
 body{padding-bottom:env(safe-area-inset-bottom)}header{padding-top:calc(10px + env(safe-area-inset-top))}
+.info{margin-top:32px;line-height:1.6;text-align:left}.info h2{color:var(--cool);margin-top:28px}.info h3{margin-bottom:4px}.info p{margin-top:0}.info a,.info summary{color:var(--cool);cursor:pointer}
 </style>
 </head>
 <body>
@@ -46,6 +48,30 @@ body{padding-bottom:env(safe-area-inset-bottom)}header{padding-top:calc(10px + e
 <button id="daily"></button>
 <div id="list"></div>
 <section id="stage" aria-live="polite"></section>
+<section class="info">
+<h2>How to play</h2>
+<h3>Number Slide</h3>
+<p>A classic sliding puzzle with eight numbered tiles and one empty space. Tap a tile next to the space to move it, and arrange 1 to 8 in order. Tip: finish the top row first, then work on the rest.</p>
+<h3>Neon Racer</h3>
+<p>Drive through neon traffic for as long as you can. Drag your finger on the road to steer. The cars get faster as your score grows, so stay near the middle and move early.</p>
+<h3>Forest Gem</h3>
+<p>Find a path through the forest to the hidden gem. Use the arrow buttons to move one square at a time. Trees block the way, so look ahead before you move.</p>
+<h3>Brick Breaker</h3>
+<p>Keep the ball in play and break all 30 bricks. Drag to move the paddle. Where the ball hits the paddle changes its angle, which helps you aim at the last bricks.</p>
+<h3>Coin Duel</h3>
+<p>A short strategy game against the computer with 15 coins. Take 1, 2 or 3 coins on each turn. Whoever takes the last coin wins. Tip: try to leave a multiple of four.</p>
+<h3>Quick Maths</h3>
+<p>Answer as many multiplication questions as you can in 30 seconds. Tap the correct answer. It is a quick way to practise your times tables.</p>
+<h3>Tic-Tac-Toe</h3>
+<p>A two-player game on one phone. Take turns placing X and O. The first to get three in a row, column or diagonal wins.</p>
+<h2>About Crystalmax</h2>
+<p>Crystalmax is a small collection of free browser games for short breaks. There is nothing to download and no account to create. The games work with touch on a phone, and new ones will be added over time.</p>
+<h2>Contact</h2>
+<p>Found a bug or have a game idea? <a href="https://github.com/priyanshichoudhary15/Crystalmax/issues">Tell us on GitHub</a> (a free GitHub account is needed).</p>
+<details><summary>Privacy Policy</summary>
+<p>Crystalmax does not ask for your name, email or any account, and this site currently shows no ads and runs no analytics. Your best scores in some games are saved only in your own browser; clearing browser data removes them. The site is hosted on GitHub Pages, and GitHub may log technical data such as your IP address for security. If you tap Share on WhatsApp, WhatsApp's own privacy policy applies. This policy will be updated if ads or analytics are added. Last updated: December 2026.</p>
+</details>
+</section>
 </main></div>
 <script>
 const $=s=>document.querySelector(s),stage=$('#stage');
