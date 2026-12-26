@@ -1,1 +1,232 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Crystalmax | Global Leaderboard</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: #080b18;
+    color: white;
+    font-family: Arial, sans-serif;
+    min-height: 100vh;
+    padding: 25px;
+}
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-bottom: 40px;
+}
+
+.logo {
+    font-size: 27px;
+    font-weight: bold;
+    color: #8b7cff;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    margin-left: 18px;
+}
+
+nav a:hover {
+    color: #a18bff;
+}
+
+.container {
+    max-width: 900px;
+    margin: auto;
+}
+
+.heading {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.heading h1 {
+    font-size: 38px;
+    color: #a18bff;
+    margin-bottom: 10px;
+}
+
+.heading p {
+    color: #aab0c5;
+}
+
+.card {
+    background: #12182b;
+    border: 1px solid #292f4c;
+    border-radius: 16px;
+    padding: 25px;
+    margin-bottom: 25px;
+}
+
+.top-three {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    text-align: center;
+}
+
+.player {
+    background: #1b2340;
+    padding: 20px 8px;
+    border-radius: 12px;
+}
+
+.player .medal {
+    font-size: 30px;
+}
+
+.player h3 {
+    margin: 12px 0 7px;
+}
+
+.player p {
+    color: #a18bff;
+    font-weight: bold;
+}
+
+.table-title {
+    margin-bottom: 20px;
+    font-size: 21px;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+th, td {
+    padding: 15px 10px;
+    text-align: left;
+    border-bottom: 1px solid #292f4c;
+}
+
+th {
+    color: #a18bff;
+}
+
+td:last-child {
+    color: #8dceff;
+    font-weight: bold;
+}
+
+.note {
+    text-align: center;
+    color: #9299b2;
+    font-size: 12px;
+    margin-top: 20px;
+}
+
+@media(max-width: 550px) {
+    body {
+        padding: 15px;
+    }
+
+    .heading h1 {
+        font-size: 29px;
+    }
+
+    .top-three {
+        gap: 7px;
+    }
+
+    .player {
+        padding: 15px 5px;
+        font-size: 13px;
+    }
+
+    th, td {
+        padding: 12px 5px;
+        font-size: 13px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">💎 CRYSTALMAX</div>
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="leaderboard.html">Leaderboard</a>
+    </nav>
+</header>
+
+<div class="container">
+
+    <div class="heading">
+        <h1>🏆 Global Leaderboard</h1>
+        <p>Compete with players and climb the rankings!</p>
+    </div>
+
+    <div class="card">
+        <div class="top-three">
+
+            <div class="player">
+                <div class="medal">🥈</div>
+                <h3>Player Two</h3>
+                <p>8,500 XP</p>
+            </div>
+
+            <div class="player">
+                <div class="medal">🥇</div>
+                <h3>Player One</h3>
+                <p>10,000 XP</p>
+            </div>
+
+            <div class="player">
+                <div class="medal">🥉</div>
+                <h3>Player Three</h3>
+                <p>7,200 XP</p>
+            </div>
+
+        </div>
+    </div>
+
+    <div class="card">
+        <h2 class="table-title">🌍 Top Players</h2>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Rank</th>
+                    <th>Player</th>
+                    <th>Score</th>
+                </tr>
+            </thead>
+
+            <tbody id="leaderboard">
+                <tr><td>1</td><td>Player One</td><td>10,000 XP</td></tr>
+                <tr><td>2</td><td>Player Two</td><td>8,500 XP</td></tr>
+                <tr><td>3</td><td>Player Three</td><td>7,200 XP</td></tr>
+                <tr><td>4</td><td>Player Four</td><td>6,000 XP</td></tr>
+                <tr><td>5</td><td>Player Five</td><td>4,500 XP</td></tr>
+            </tbody>
+        </table>
+
+        <p class="note">
+            Demo rankings only — real global scores will appear after Firebase integration.
+        </p>
+    </div>
+
+</div>
+
+</body>
+</html>
+
